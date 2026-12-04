@@ -330,16 +330,31 @@
   .card .brand b,.card .brand .mono{color:#EAE5DB!important}
   footer .copybtn{border-color:var(--ink)!important;color:var(--ink)!important}
   footer a{color:var(--ink)}
+
+  /* ---------- name + city ---------- */
+  .namewrap{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+  .namewrap .city{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;line-height:1}
+  /* ---------- footer icons ---------- */
+  .fcols .ln{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .fcols a.ic{border:0;display:inline-flex;width:22px;height:22px;opacity:.8;flex:none}
+  .fcols a.ic:hover{opacity:1}
+  .fcols a.ic svg{width:100%;height:100%}
+  .lb .stagev{touch-action:none}
+  /* ---------- client nav: Contact me + Menu, same style ---------- */
+  .menu{display:none!important}
+  header.top{grid-template-columns:1fr auto!important}
+  header.top .cta,header.top .burger{display:inline-block;font-family:var(--sans);font-size:13px;line-height:1.2;padding:7px 12px;border:1px solid var(--ink);border-radius:3px;background:transparent!important;color:var(--ink)!important;cursor:pointer}
+  header.top .cta:hover,header.top .burger:hover{background:var(--ink)!important;color:var(--paper)!important}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <button class="logo" id="logoBtn" type="button" aria-haspopup="dialog" aria-controls="pcard">Paree Bethala</button>
+  <div class="namewrap"><button class="logo" id="logoBtn" type="button" aria-haspopup="dialog" aria-controls="pcard">Paree Bethala</button><span class="mono city">Milan</span></div>
   <nav class="menu" aria-label="Main">
     <a href="#top">Films</a><a href="#about">About</a><a href="#reports">Reports</a><a href="#contact">Contact</a>
   </nav>
-  <div class="right"><span class="mono loc">In Milan</span><a class="cta" href="#contact">Get in touch</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div>
+  <div class="right"><a class="cta" href="#contact">Contact me</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </header>
 
 <div class="pc-back" id="pcard" role="dialog" aria-modal="true" aria-labelledby="pcName" hidden>
@@ -413,9 +428,9 @@
 
 <footer id="contact">
   <div class="fcols">
-    <div><p class="mono">Email</p><a href="mailto:bethalaparee@gmail.com">bethalaparee@gmail.com</a><br><button class="copybtn" id="copy" type="button">Copy email</button></div>
-    <div><p class="mono">Phone</p><a href="tel:+393522603314">+39 352 260 3314</a><br><a href="tel:+919750823456">+91 97508 23456</a></div>
-    <div><p class="mono">LinkedIn</p><a href="https://www.linkedin.com/in/pareebethala" target="_blank" rel="noopener">pareebethala</a></div>
+    <div><p class="mono">Email</p><span class="ln"><a href="mailto:bethalaparee@gmail.com">bethalaparee@gmail.com</a><a class="ic" href="https://mail.google.com/mail/?view=cm&amp;to=bethalaparee@gmail.com" target="_blank" rel="noopener" aria-label="Write in Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a></span><button class="copybtn" id="copy" type="button">Copy email</button></div>
+    <div><p class="mono">Phone</p><span class="ln"><a href="tel:+393522603314">+39 352 260 3314</a><a class="ic" href="https://wa.me/393522603314" target="_blank" rel="noopener" aria-label="WhatsApp +39 352 260 3314"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="ic" href="tel:+393522603314" aria-label="Call +39 352 260 3314"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></span><span class="ln"><a href="https://wa.me/919750823456" target="_blank" rel="noopener">+91 97508 23456</a><a class="ic" href="https://wa.me/919750823456" target="_blank" rel="noopener" aria-label="WhatsApp +91 97508 23456"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></span></div>
+    <div><p class="mono">LinkedIn</p><span class="ln"><a href="https://www.linkedin.com/in/pareebethala" target="_blank" rel="noopener">pareebethala</a><a class="ic" href="https://www.linkedin.com/in/pareebethala" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span></div>
     <div><p class="mono">Currently at</p>Milan</div>
     <div><p class="mono">Studying</p>Fashion Business, Istituto Marangoni</div>
     <div><p class="mono">Full portfolio</p><a href="https://drive.google.com/drive/folders/1cPdJju9pCVNUaXP1fXu5aebCCXYsP6ju?usp=sharing">Open on Drive</a></div>
@@ -597,16 +612,25 @@ hero.addEventListener('wheel', e => {
   target = clamp(target + dl/350);
   clearTimeout(snapT); snapT = setTimeout(()=> target = Math.round(target), 120);
 }, {passive:false});
-let sx=null, sy=null, st=0, moved=false, axis=null;
+let sx=null, sy=null, st=0, moved=false, axis=null, heroSS=0;
+function heroTouch(){ hero.style.touchAction = scrollY < 5 ? 'none' : 'pan-y'; }
+addEventListener('scroll', heroTouch, {passive:true}); heroTouch();
 hero.addEventListener('pointerdown', e => {
   if (e.target.closest('button,a')) return;
-  sx = e.clientX; sy = e.clientY; st = target; moved = false; axis = null;
+  sx = e.clientX; sy = e.clientY; st = target; moved = false; axis = null; heroSS = scrollY;
 });
 addEventListener('pointermove', e => {
   if (sx === null) return;
   const dx = e.clientX - sx, dy = e.clientY - sy;
   if (!axis && Math.hypot(dx,dy) > 8) axis = (Math.abs(dx) > Math.abs(dy) || e.pointerType === 'mouse') ? 'x' : 'y';
-  if (!axis || (axis === 'y' && e.pointerType !== 'mouse')) return;
+  if (!axis || (axis === 'y' && e.pointerType !== 'mouse' && hero.style.touchAction !== 'none')) return;
+  if (axis === 'y' && e.pointerType !== 'mouse'){
+    moved = true; const raw = st - dy/110;
+    if (raw > N-1){ target = N-1; scrollTo(0, heroSS + (raw-(N-1))*110); }
+    else if (raw < 0){ target = 0; scrollTo(0, Math.max(0, heroSS + raw*110)); }
+    else target = raw;
+    return;
+  }
   moved = true;
   target = clamp(st + (axis === 'x' ? -dx : -dy) / 140);
 });
@@ -625,7 +649,7 @@ let cur = 0, back = null, pv = null;
 function render(){
   const f = FILMS[cur];
   document.getElementById('lbT').textContent = f.brand;
-  document.getElementById('lbS').textContent = f.film + (f.n ? ' ' + f.n : '');
+  document.getElementById('lbS').textContent = '';
   document.getElementById('lbN').textContent = `${pad(cur+1)} / ${pad(N)}`;
   if (pv) pv.remove();
   pv = document.createElement('video'); pv.src = f.src; pv.poster = f.poster; pv.controls = true; pv.autoplay = true; pv.playsInline = true;
@@ -645,6 +669,9 @@ function _closeLb(){
 document.getElementById('lbClose').onclick = closeLb;
 document.getElementById('lbPrev').onclick = () => step(-1);
 document.getElementById('lbNext').onclick = () => step(1);
+let tsx=null, tsy=null;
+ls.addEventListener('touchstart', e => { const t=e.touches[0], r=ls.getBoundingClientRect(); if (e.touches.length>1 || t.clientY > r.bottom-70 || e.target.closest('button')){ tsx=null; return; } tsx=t.clientX; tsy=t.clientY; }, {passive:true});
+ls.addEventListener('touchend', e => { if (tsx===null) return; const t=e.changedTouches[0], dx=t.clientX-tsx, dy=t.clientY-tsy; tsx=null; if (Math.max(Math.abs(dx),Math.abs(dy)) < 50) return; if (Math.abs(dx) > Math.abs(dy)) step(dx<0?1:-1); else step(dy<0?1:-1); }, {passive:true});
 
 window.addEventListener('popstate', () => { if (lb.classList.contains('open')) _closeLb(); if (typeof book!=='undefined' && book.classList.contains('open')) _closeBook(); });
 /* ================= flipbook ================= */
