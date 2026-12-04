@@ -180,6 +180,13 @@
   .fbig{position:relative;z-index:1;align-self:end;font-family:var(--serif);font-weight:400;font-size:clamp(64px,15.5vw,270px);letter-spacing:-.02em;line-height:.85;margin-top:80px;white-space:nowrap}
   .fbottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
 
+  /* ---------- back button ---------- */
+  .lb .bar.top,.book .bar.top{justify-content:flex-start;gap:20px}
+  .lb .bar .x.back,.book .bar .x.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:8px 14px 8px 10px;flex:none;cursor:pointer}
+  .lb .bar .x.back:hover{background:var(--paper);color:var(--ink)}
+  .book .bar .x.back{border:1px solid var(--ink);border-radius:3px}
+  .book .bar .x.back:hover{background:var(--ink);color:#F2F1EE}
+  .bar .ttl{min-width:0}
   /* ---------- film player ---------- */
   .lb{position:fixed;inset:0;z-index:60;background:var(--deep);color:var(--paper);display:none;flex-direction:column}
   .lb.open{display:flex}
@@ -419,7 +426,7 @@
 
 <!-- film player -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Film player">
-  <div class="bar"><div><b id="lbT"></b><span id="lbS"></span></div><button class="x" id="lbClose" type="button">Close</button></div>
+  <div class="bar top"><button class="x back" id="lbClose" type="button" aria-label="Back to the site"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Back</button><div class="ttl"><b id="lbT"></b><span id="lbS"></span></div></div>
   <div class="stagev" id="lbStage">
     <button class="circ prev" id="lbPrev" type="button" aria-label="Previous film"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button>
     <button class="circ next" id="lbNext" type="button" aria-label="Next film"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button>
@@ -429,7 +436,7 @@
 
 <!-- flipbook -->
 <div class="book" id="book" role="dialog" aria-modal="true" aria-label="Brand report">
-  <div class="bar"><div><b id="bkT"></b><span class="mono" id="bkSub"></span></div><button class="x" id="bkClose" type="button">Close</button></div>
+  <div class="bar top"><button class="x back" id="bkClose" type="button" aria-label="Back to the site"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Back</button><div class="ttl"><b id="bkT"></b><span class="mono" id="bkSub"></span></div></div>
   <div class="shelf" id="shelf">
     <span class="loading mono" id="bkLoading">Opening the book</span>
     <div class="holder" id="holder"></div>
@@ -626,11 +633,12 @@ function render(){
 }
 function step(d){ cur = (cur + d + N) % N; render(); }
 function openLb(i){
-  back = document.activeElement; cur = i; lb.classList.add('open'); render();
+  if (!lb.classList.contains('open')) history.pushState({ov:'lb'},''); back = document.activeElement; cur = i; lb.classList.add('open'); render();
   document.body.style.overflow='hidden'; cards.forEach(c=>c._v.pause());
   document.getElementById('lbClose').focus();
 }
-function closeLb(){
+function closeLb(){ if (history.state&&history.state.ov==='lb'){ history.back(); return; } _closeLb(); }
+function _closeLb(){
   lb.classList.remove('open'); if (pv){ pv.pause(); pv.remove(); pv=null; }
   document.body.style.overflow=''; front=-1; back&&back.focus&&back.focus({preventScroll:true});
 }
@@ -638,6 +646,7 @@ document.getElementById('lbClose').onclick = closeLb;
 document.getElementById('lbPrev').onclick = () => step(-1);
 document.getElementById('lbNext').onclick = () => step(1);
 
+window.addEventListener('popstate', () => { if (lb.classList.contains('open')) _closeLb(); if (typeof book!=='undefined' && book.classList.contains('open')) _closeBook(); });
 /* ================= flipbook ================= */
 const BOOKS = {
   gm:{title:"Gentle Monster", sub:"Brand report", dir:"reports/gm", pages:553},
@@ -665,7 +674,7 @@ function openBook(key){
   bookBack = document.activeElement; bk = BOOKS[key];
   document.getElementById('bkT').textContent = bk.title;
   document.getElementById('bkSub').textContent = `${bk.sub}, ${bk.pages} pages`;
-  book.classList.add('open'); document.body.style.overflow='hidden';
+  if (!book.classList.contains('open')) history.pushState({ov:'bk'},''); book.classList.add('open'); document.body.style.overflow='hidden';
   cards.forEach(c=>c._v.pause());
   const {pw, ph, single} = fitHolder();
   holder.innerHTML = '';
@@ -692,7 +701,8 @@ function updBk(i){
   document.getElementById('bkN').textContent = `Page ${i+1} of ${bk.pages}`;
   range.value = i;
 }
-function closeBook(){
+function closeBook(){ if (history.state&&history.state.ov==='bk'){ history.back(); return; } _closeBook(); }
+function _closeBook(){
   book.classList.remove('open'); document.body.style.overflow='';
   if (pf){ try{ pf.destroy(); }catch(_){} pf = null; }
   holder.innerHTML = ''; bk = null; front = -1;
